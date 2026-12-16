@@ -7,7 +7,7 @@ test('every project belongs to exactly one requested collection and token stays 
  const groups=projectCollections();
  assert.deepEqual(groups.map(g=>[g.name,g.projects.map(p=>p.slug)]),[
   ['Browser Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall']],
-  ['Intelligence Tools',['orny-ai','argus','anchorage']],
+  ['Intelligence Tools',['orny-ai','argus','anchorage','rev']],
   ['Crypto',['upcoming-token']]
  ]);
  assert.equal(groups.flatMap(g=>g.projects).length,projects.length);
