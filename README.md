@@ -8,9 +8,9 @@ Manta Ray owns the lab pages, project data, branding, opening film and gameplay 
 
 Production: https://manta.bet
 
-The home and project index group entries into Video Games, Intelligence Tools, and Crypto. Set each entry's `collection` in `src/data/projects.ts`; labels and order live in `src/lab/project-model.js`. Existing detail and play routes remain independent of collections, so games and tools can move to their own sites later.
+The home and project index group entries into Video Games, Intelligence Tools, and Blockchain (collection id `crypto`). Set each entry's `collection` in `src/data/projects.ts`; labels and order live in `src/lab/project-model.js`. Existing detail and play routes remain independent of collections, so games and tools can move to their own sites later.
 
-The crypto entry is an upcoming token placeholder, with no ticker, chain, launch date, or purchase link announced. Replace its verified details when available.
+The upcoming token entry is a placeholder, with no ticker, chain, launch date, or purchase link announced. Replace its verified details when available.
 
 Repository: https://github.com/Dioscurias/manta-ray
 

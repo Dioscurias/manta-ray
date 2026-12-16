@@ -3,7 +3,7 @@ export const STAGES=['Idea','Prototype','Beta','Live'];
 export const COLLECTIONS=[
  {id:'games',name:'Video Games',description:'Worlds to explore. Games to play.'},
  {id:'intelligence',name:'Intelligence Tools',description:'Tools for understanding and building.'},
- {id:'crypto',name:'Crypto',description:'The next chapter for Manta.'}
+ {id:'crypto',name:'Blockchain',description:'Payments and tokens on-chain.'}
 ];
 export function projectCollections(list=projects){return COLLECTIONS.map(collection=>({...collection,projects:list.filter(project=>project.collection===collection.id)}));}
 import {GAME_PATH} from '../game-bridge/index.js';

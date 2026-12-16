@@ -8,7 +8,7 @@ test('every project belongs to exactly one requested collection and token stays 
  assert.deepEqual(groups.map(g=>[g.name,g.projects.map(p=>p.slug)]),[
   ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall']],
   ['Intelligence Tools',['orny-ai','argus','anchorage','rev']],
-  ['Crypto',['upcoming-token']]
+  ['Blockchain',['ava','upcoming-token']]
  ]);
  assert.equal(groups.flatMap(g=>g.projects).length,projects.length);
  const token=resolveRoute('/projects/upcoming-token').project;
@@ -62,7 +62,7 @@ test('one data entry creates a route and next-project relation without a registr
 });
 test('SEO contains factual descriptions and branded site identity schema',async()=>{
  const {projects}=await import('../src/data/projects.ts');const {pageSEO,organization,website,ogSVG,SITE_ORIGIN,seoHead}=await import('../src/lab/seo.js');
- const seo=pageSEO('/projects/anchorage');assert.equal(seo.title,'Anchorage | Manta');assert.match(seo.description,/port congestion/);assert.equal(seo.image,'/og/anchorage.png');assert.equal(pageSEO('/').title,'Manta | Games, Intelligence & Crypto');
+ const seo=pageSEO('/projects/anchorage');assert.equal(seo.title,'Anchorage | Manta');assert.match(seo.description,/port congestion/);assert.equal(seo.image,'/og/anchorage.png');assert.equal(pageSEO('/').title,'Manta | Games, Intelligence & Blockchain');
  assert.equal(SITE_ORIGIN,'https://manta.bet');assert.match(seoHead('/projects'),/https:\/\/manta\.bet\/projects/);
  assert.equal(organization.name,'Manta');assert.equal(organization.url,'https://manta.bet/');assert.match(organization.logo,/favicon-512\.png$/);
  assert.deepEqual(website,{'@context':'https://schema.org','@type':'WebSite',name:'Manta',url:'https://manta.bet/'});
@@ -71,7 +71,7 @@ test('SEO contains factual descriptions and branded site identity schema',async(
 
 test('homepage search metadata is descriptive and uses the apex canonical host',async()=>{
  const {pageSEO,seoHead}=await import('../src/lab/seo.js');const seo=pageSEO('/');
- assert.equal(seo.title,'Manta | Games, Intelligence & Crypto');
+ assert.equal(seo.title,'Manta | Games, Intelligence & Blockchain');
  assert.match(seo.description,/Speedster/);
  assert.match(seoHead('/'),/<link rel="canonical" href="https:\/\/manta\.bet\/">/);
 });
