@@ -1,0 +1,1 @@
+export function lassoTarget(origin,direction,candidates,range=22){let best=null,nearest=range;for(const c of candidates){const dx=c.x-origin.x,dz=c.z-origin.z,along=dx*direction.x+dz*direction.z,side=Math.abs(dx*direction.z-dz*direction.x);if(along>2&&along<nearest&&side<1.8){best=c;nearest=along;}}return best;}

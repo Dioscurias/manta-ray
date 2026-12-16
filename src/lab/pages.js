@@ -1,5 +1,4 @@
 import {wordmark} from '../ui/brand.js';
-import {AuraPage} from './aura.js';
 import {projects} from '../data/projects.ts';
 import {site} from '../data/site.ts';
 import {GAME_PATH,resolveRoute,escapeHTML as e,safeURL,projectCollections} from './project-model.js';
@@ -20,6 +19,6 @@ function Play(){return `<main id="main-content"><section class="play-intro secti
 function Footer(){return `<footer class="site-footer"><a class="site-brand" href="/" aria-label="Manta home">${brand()}</a><nav aria-label="Footer navigation"><a href="/projects">Projects</a><a href="/about">About</a><a href="/#contact">Contact</a></nav><span class="metadata">Founded by ${e(site.founder)}.</span></footer>`;}
 function NavigationDialog(){return dialog('navigation-dialog','navigation',`<h2 id="navigation-dialog-title">${wordmark()}</h2><nav class="mobile-navigation" aria-label="Mobile navigation">${[['Projects','/projects'],['About','/about'],['Contact','/#contact']].map(([name,href])=>`<a href="${href}"><strong>${name}</strong>${icon('arrow')}</a>`).join('')}</nav>`,'navigation-dialog');}
 export function renderPage(path){const route=resolveRoute(path);let body;
- switch(route.type){case'home':body=Home();break;case'projects':body=Projects();break;case'about':body=About();break;case'project':body=route.project.slug==='aura'?AuraPage():ProjectPage(route.project,projects);break;case'play':body=Play();break;default:body=`<main id="main-content"><section class="page-intro section-pad"><p class="metadata">404</p><h1>Not found</h1>${button('View projects',{href:'/projects',ghost:true})}</section></main>`;}
+ switch(route.type){case'home':body=Home();break;case'projects':body=Projects();break;case'about':body=About();break;case'project':body=ProjectPage(route.project,projects);break;case'play':body=Play();break;default:body=`<main id="main-content"><section class="page-intro section-pad"><p class="metadata">404</p><h1>Not found</h1>${button('View projects',{href:'/projects',ghost:true})}</section></main>`;}
  return `${brandSprite()}<a class="skip-link" href="#main-content">Skip to content</a>${header(route.type==='project'?'projects':route.type)}${body}${Footer()}${NavigationDialog()}${route.type==='play'?MapsDialog():''}${route.type==='home'?IntroDialog():''}`;
 }

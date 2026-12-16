@@ -1,2 +1,9 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {projects} from '../src/data/projects.ts';import {ProjectPage} from '../src/lab/components.js';
-test('PCL Pocket Racing is the only campus game and has an independent Play link',()=>{const p=projects.find(p=>p.slug==='pcl-pocket-racing');assert.ok(p);assert.equal(p.code,'MR-006');assert.equal(new URL(p.link).host,'pcl-pocket-racing.vercel.app');assert.ok(p.image);assert.match(ProjectPage(p,projects),/Play game/);assert.equal(projects.some(p=>p.slug==='turtle-pond'),false);});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {projects} from '../src/data/projects.ts';
+
+test('retired games are absent from the project index', () => {
+  for (const slug of ['metrorace', 'tri-city-racing', 'pcl-pocket-racing', 'turtle-pond']) {
+    assert.equal(projects.some(project => project.slug === slug), false);
+  }
+});

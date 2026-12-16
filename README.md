@@ -13,3 +13,5 @@ The home and project index group entries into Browser Games, Intelligence Tools,
 The crypto entry is an upcoming token placeholder, with no ticker, chain, launch date, or purchase link announced. Replace its verified details when available.
 
 Repository: https://github.com/Dioscurias/manta-ray
+
+Bizarre Frontier is listed at `/projects/bizarre-frontier` and runs directly at `/games/bizarre-frontier/index.html?mission=ledger`. Its deployable snapshot lives in `public/games/bizarre-frontier/`. Update that snapshot from the Bizarre Frontier project's `dist/` when releasing game changes.
