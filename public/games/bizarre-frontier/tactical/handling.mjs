@@ -1,0 +1,3 @@
+// Ground acceleration and braking in metres/second, independent of frame rate.
+export function groundVelocity(vx,vz,tx,tz,dt){const idle=Math.hypot(tx,tz)<.001,reversing=vx*tx+vz*tz<0,accel=idle?65:reversing?75:48,dx=tx-vx,dz=tz-vz,d=Math.hypot(dx,dz),step=Math.min(d,accel*Math.max(0,dt));return d<.00001?{x:tx,z:tz}:{x:vx+dx/d*step,z:vz+dz/d*step};}
+export function shotSpread(base,{speed=0,heat=1,grounded=true,crouched=false,aim=false,braced=false}={}){const movement=Math.max(0,speed-.22)/4.7,burst=Math.max(0,heat-1);return base*(.35+movement*5+burst*.28+(grounded?0:7))*(crouched?.75:1)*(aim?.85:1)*(braced?.65:1);}

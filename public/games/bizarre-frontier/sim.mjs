@@ -1,0 +1,23 @@
+export const horses=[{id:'mustang',name:'Dust Mustang',speed:1,drain:.8,color:0x855039,description:'Endurance'},{id:'arabian',name:'Moon Arabian',speed:1.12,drain:1.2,color:0xcac6ba,description:'Speed'},{id:'friesian',name:'Night Friesian',speed:.95,drain:1,color:0x26232b,description:'Toughness'}];
+export const getHorse=id=>horses.find(h=>h.id===id)||horses[0];
+export function createWeapon(){return {ammo:6,reserve:18,equipped:'revolver',reload:0,cockRemaining:0,cocked:false,queuedShot:false,cylinderIndex:0,shotCooldown:0,whipCooldown:0,punchCooldown:0,focus:25,focusTime:0};}
+export function tickWeapon(w,dt){if(w.cockRemaining>0){w.cockRemaining=Math.max(0,w.cockRemaining-dt);if(!w.cockRemaining)w.cocked=true;}for(const k of ['shotCooldown','whipCooldown','focusTime','punchCooldown'])w[k]=Math.max(0,w[k]-dt);if(w.reload>0){w.reload=Math.max(0,w.reload-dt);if(!w.reload){const rounds=Math.min(6-w.ammo,w.reserve);w.ammo+=rounds;w.reserve-=rounds;}}}
+export function fire(w){if(w.reload>0||w.shotCooldown>0||w.ammo<=0)return false;w.ammo--;w.cocked=false;w.queuedShot=false;w.shotCooldown=.38;return true;}
+export function reload(w){if(w.reload>0||w.ammo===6||w.reserve<=0)return false;w.reload=1.8;w.cocked=false;w.cockRemaining=0;w.queuedShot=false;return true;}
+export function crackWhip(w){if(w.whipCooldown>0)return false;w.whipCooldown=1.3;return true;}
+export function focus(w){if(w.focus<100||w.focusTime>0)return false;w.focus=0;w.focusTime=4;return true;}
+export function createMatch(mode='roam'){if(!['roam','duel','teams'].includes(mode))mode='roam';const units=[{id:'player',player:true,team:0,health:100,kills:0,deaths:0}];if(mode==='teams')for(let i=0;i<2;i++)units.push({id:`blue-${i}`,team:0,health:100,kills:0,deaths:0});const count=mode==='teams'?3:mode==='duel'?1:10;for(let i=0;i<count;i++)units.push({id:`red-${i}`,team:1,health:100,kills:0,deaths:0});return {mode,units,phase:'playing',round:1,scores:[0,0],winner:null,roundWinner:null,time:0,roundTime:90};}
+function endRound(m,winner){if(m.phase!=='playing')return;m.roundWinner=winner;if(winner!==null)m.scores[winner]++;if(m.scores.some(n=>n>=3)){m.phase='finished';m.winner=m.scores[0]>=3?0:1;}else m.phase='roundover';}
+export function applyHit(m,attackerId,targetId,amount){if(m.phase!=='playing')return false;const a=m.units.find(u=>u.id===attackerId),t=m.units.find(u=>u.id===targetId);if(!a||!t||a.team===t.team||a.health<=0||t.health<=0)return false;t.health=Math.max(0,t.health-amount);if(t.health===0){a.kills++;t.deaths++;if(m.mode!=='roam'){const surviving=[0,1].map(team=>m.units.some(u=>u.team===team&&u.health>0));if(!surviving[0]||!surviving[1])endRound(m,surviving[0]?0:1);}}return true;}
+export function nextRound(m){if(m.phase!=='roundover')return false;m.round++;m.roundTime=90;m.roundWinner=null;m.phase='playing';for(const u of m.units)u.health=100;return true;}
+export function tickMatch(m,dt){if(m.phase!=='playing')return;m.time+=dt;if(m.mode==='roam')return;m.roundTime=Math.max(0,m.roundTime-dt);if(!m.roundTime){const h=[0,1].map(team=>m.units.filter(u=>u.team===team).reduce((sum,u)=>sum+u.health,0));endRound(m,h[0]===h[1]?null:h[0]>h[1]?0:1);}}
+export function rayHit(origin,dir,bodies,range=180){let result=null,best=range;for(const b of bodies){const ox=origin.x-b.x,oy=origin.y-b.y,oz=origin.z-b.z;const d=ox*dir.x+oy*dir.y+oz*dir.z,c=ox*ox+oy*oy+oz*oz-b.r*b.r,disc=d*d-c;if(disc<0)continue;let t=-d-Math.sqrt(disc);if(t<0)t=-d+Math.sqrt(disc);if(t>=0&&t<best){best=t;result={body:b,distance:t};}}return result;}
+export const canTravel=(x,z,obstacles)=>!obstacles.some(o=>(x-o.x)**2+(z-o.z)**2<(o.r+1)**2);
+export function clearShot(a,b,obstacles){const dx=b.x-a.x,dz=b.z-a.z,len=dx*dx+dz*dz;if(!len)return true;return !obstacles.some(o=>{const t=((o.x-a.x)*dx+(o.z-a.z)*dz)/len;return t>0&&t<1&&(a.x+dx*t-o.x)**2+(a.z+dz*t-o.z)**2<o.r**2;});}
+
+export function equip(w,id){if(!['revolver','whip','unarmed'].includes(id))return false;w.equipped=id;if(id!=='revolver'){w.queuedShot=false;w.cockRemaining=0;w.cocked=false;}return true;}
+export function wheelSlot(x,y){if(Math.hypot(x,y)<35)return -1;return Math.round((Math.atan2(x,-y)+Math.PI*2)/(Math.PI/4))%8;}
+
+export function cockHammer(w){if(w.equipped!=='revolver'||w.reload>0||w.shotCooldown>0||w.ammo<=0||w.cocked||w.cockRemaining>0)return false;w.cockRemaining=.32;w.cylinderIndex++;return true;}
+export function queueRevolverShot(w){if(w.equipped!=='revolver'||w.reload>0||w.shotCooldown>0||w.ammo<=0||w.queuedShot)return false;if(!w.cocked&&!cockHammer(w))return false;w.queuedShot=true;return true;}
+export function queuedShotReady(w){return w.equipped==='revolver'&&w.queuedShot&&w.cocked&&w.cockRemaining===0&&w.reload===0&&w.shotCooldown===0;}
