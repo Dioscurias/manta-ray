@@ -8,7 +8,7 @@ export type Project = {
 // Add one entry here to create its tile, detail route, and social image.
 // Unknown facts stay null. The renderer omits them.
 export const projects:Project[] = [
- {slug:'speedster',code:'MR-001',name:'Speedster',description:'Run at superhuman speed through real city maps, Austin first.',category:'Video game',collection:'games',status:null,stage:null,image:'/brand/speedster-atlas.jpg',video:'/brand/speedster-gameplay.mp4',link:'/projects/speedster/play',featured:true},
+ {slug:'speedster',code:'MR-001',name:'Speedster',description:'Run at superhuman speed through real city maps, Austin first.',category:'Video game',collection:'games',status:null,stage:null,image:'/brand/speedster-atlas.jpg',link:'/projects/speedster/play',featured:true},
  {slug:'orny-ai',code:'MR-004',name:'orny.ai',description:'An AI auditing tool.',category:'AI auditing',collection:'intelligence',status:null,stage:null,image:null,link:null,featured:false},
  {slug:'argus',code:'MR-007',name:'ARGUS',description:'A live global intelligence map for tracking aircraft, vessels, infrastructure, and geopolitical activity.',category:'Geospatial intelligence',collection:'intelligence',status:null,stage:null,image:'/brand/argus.jpg',link:'https://argus-one-mu.vercel.app',featured:false},
  {slug:'anchorage',code:'MR-014',name:'Anchorage',description:'Live vessel positions and port congestion across 109 ports worldwide, from Singapore and Rotterdam to Poti and Batumi.',category:'Maritime intelligence',collection:'intelligence',status:null,stage:null,image:'/brand/anchorage.jpg',link:'https://anchorage-five.vercel.app',stack:['Next.js','Postgres','AIS'],featured:false},
