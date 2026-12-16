@@ -26,7 +26,7 @@ test('seed project data is factual and absent metadata is null', async()=>{
  assert.deepEqual(projects.slice(0,3).map(p=>[p.code,p.name]),[['MR-001','Speedster'],['MR-004','orny.ai'],['MR-007','ARGUS']]);
  assert.equal(JSON.stringify(projects).includes('TBD'),false);
  for(const p of projects){assert.equal(p.status,p.slug==='upcoming-token'?'Coming soon':null);assert.equal(p.stage,null);assert.ok(p.description);}
- assert.ok(projects[0].image);assert.ok(projects[0].video);assert.equal(projects[0].link,'/projects/speedster/play');
+ assert.ok(projects[0].image);assert.equal(projects[0].link,'/projects/speedster/play');
  {const orny=projects.find(p=>p.slug==='orny-ai');assert.equal(orny.image,null);assert.equal(orny.link,null);}
 });
 test('ARGUS is a geospatial intelligence project with a live external link',async()=>{

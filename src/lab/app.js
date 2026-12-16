@@ -17,6 +17,13 @@ if(filter){
  function select(button){const visible=new Set(filterProjects(projects,button.dataset.statusFilter).map(project=>project.slug));buttons.forEach(node=>node.setAttribute('aria-pressed',String(node===button)));rows.forEach(row=>row.hidden=!visible.has(row.getAttribute('href').split('/').at(-1)));document.querySelectorAll('[data-collection]').forEach(collection=>{const count=collection.querySelectorAll('[data-project-row]:not([hidden])').length;collection.hidden=count===0;collection.querySelector('[data-collection-count]').textContent=String(count).padStart(2,'0');});document.querySelector('[data-project-count]').textContent=`${String(visible.size).padStart(2,'0')} projects`;document.querySelector('.filter-empty').hidden=visible.size!==0;}
  buttons.forEach((button,index)=>{button.onclick=()=>select(button);button.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%buttons.length;if(event.key==='ArrowLeft')next=(index-1+buttons.length)%buttons.length;if(event.key==='Home')next=0;if(event.key==='End')next=buttons.length-1;if(next!==undefined){event.preventDefault();buttons[next].focus();select(buttons[next]);}});});
 }
+// Project cards with gameplay footage play it while hovered or focused.
+const hoverCards=[...document.querySelectorAll('[data-project-row]')].filter(card=>card.querySelector('[data-hover-video]'));
+const canHover=matchMedia('(hover: hover) and (pointer: fine)');
+for(const card of hoverCards){const video=card.querySelector('[data-hover-video]');
+ const start=()=>{if(!canHover.matches||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)return;if(!video.hasAttribute('src'))video.src=video.dataset.src;video.play().then(()=>video.classList.add('is-playing')).catch(()=>{});};
+ const stop=()=>{video.classList.remove('is-playing');video.pause();};
+ card.addEventListener('pointerenter',start);card.addEventListener('pointerleave',stop);card.addEventListener('focus',start);card.addEventListener('blur',stop);}
 // The poster is the first paint. Video is optional and never blocks navigation.
 const videos=[...document.querySelectorAll('[data-gameplay-video]')],visible=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let mediaTimer;

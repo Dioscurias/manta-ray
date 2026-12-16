@@ -105,3 +105,21 @@ body.playing-game{overflow:hidden}.playing-game>.site-header,.playing-game>.site
 .aura-scope-row h3{font-size:clamp(28px,3vw,46px)}
 .aura-scope-row p{font-size:18px}
 @media(max-width:600px){.aura-heading{align-items:start;flex-direction:column;gap:28px}.aura-heading h1{font-size:clamp(100px,30vw,180px)}.aura-title>p{margin-top:0}.aura-overview,.aura-state{grid-template-columns:1fr;gap:36px;padding-block:72px}.aura-scope{padding-block:72px}.aura-scope .section-heading{align-items:start;flex-direction:column}.aura-scope-row{grid-template-columns:28px 1fr;gap:16px;padding-block:28px}.aura-scope-row p{grid-column:2;font-size:16px}.aura-prototype{font-size:10px}.aura-overview h2,.aura-state h2{font-size:clamp(36px,11vw,52px);overflow-wrap:anywhere}}
+
+/* Project cards: large, close-up imagery so each project is recognisable at a glance. */
+.project-collections{grid-template-columns:1fr;gap:24px}
+.project-collection{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+.collection-header{min-height:0;border-bottom:0;border-right:1px solid var(--line);padding:32px 28px}
+.collection-header :is(h2,h3){max-width:10ch}
+.project-collection .project-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;padding:28px}
+.project-collection .project-row{grid-column:auto;display:flex;flex-direction:column;gap:18px;padding:0;border-bottom:0;min-width:0}
+.project-collection .specimen-frame{aspect-ratio:16/10;border-radius:14px;margin:0;border-color:var(--line)}
+.project-collection .specimen-frame>img{transform:scale(1.001);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s ease-out}
+.project-collection .project-row:hover .specimen-frame>img,.project-collection .project-row:focus-visible .specimen-frame>img{transform:scale(1.05)}
+.specimen-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease-out;pointer-events:none}
+.specimen-frame>video.is-playing{opacity:1}
+.project-collection .media-mark .manta-mark{width:34%}
+.project-collection .project-row-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:1100px){.project-collection{grid-template-columns:1fr}.collection-header{border-right:0;border-bottom:1px solid var(--line)}.collection-header :is(h2,h3){max-width:none}.project-collection .project-rows{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px}}
+@media(max-width:600px){.project-collection .project-rows{grid-template-columns:1fr;padding:22px;gap:32px}.project-collection .project-row{display:flex;padding:0}}
+@media(prefers-reduced-motion:reduce){.project-collection .specimen-frame>img{transition:none}.project-collection .project-row:hover .specimen-frame>img{transform:none}.specimen-frame>video{display:none}}
