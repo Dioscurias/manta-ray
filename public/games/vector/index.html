@@ -1,0 +1,151 @@
+<!DOCTYPE html><meta charset=utf-8><title>VECTOR | Manta</title><link rel="icon" href="/favicon.png">
+<style>
+body{margin:0;background:#132331;color:white;font:12px Menlo,monospace;overflow:hidden}canvas{position:absolute;inset:0}header,footer{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:10px;letter-spacing:1px;text-shadow:0 1px 5px #14222d}header{top:20px}footer{bottom:24px}strong{font:italic 900 22px Arial;letter-spacing:3px}button,section{background:#091723cc;border:1px solid #ffffff45;color:white;border-radius:7px;padding:10px 9px;font:inherit;letter-spacing:1px;cursor:pointer}button:hover{background:#334756}b{color:#ffca69}i{flex:1}section{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:26px;width:320px;background:#0b1925f5;line-height:2.3;cursor:auto}h2{margin:0 0 10px;font: bold 22px Arial}span{float:right;color:#ffca69}section button{width:100%;margin-top:15px}#msg{position:absolute;top:20%;width:100%;text-align:center;color:#ffcb72;font-weight:bold;text-shadow:0 1px 4px black}small{font-size:11px} @media(max-width:850px){strong,small{display:none}button{padding:8px;font-size:10px}}
+.pilot footer{display:none}header{transition:opacity .4s}.flying header{opacity:0}.flying header:hover,.flying header:focus-within{opacity:1}.pilot #msg{top:21%;font-size:14px;letter-spacing:2px;color:#fff;text-shadow:0 1px 5px #000,0 1px 12px #000}#panel{max-height:85vh;overflow:auto} header{flex-wrap:wrap} @media(max-width:960px){header svg,header i{display:none}header{justify-content:center;gap:4px}} body.clean footer,body.clean #way,body.clean.flying #msg{display:none}section a {color:#9fc9ff}#sweepPower{position:absolute;right:3%;top:12%;z-index:2;font:600 12px monospace;touch-action:manipulation;background:#111d24e8;border:1px solid #ffffff69}
+#sweepPower b{color:#ced6dc}#sweepPower[aria-pressed=true] b{color:#ffca69}
+#sweepPower:hover{background:#364758}
+</style>
+<style>
+header{top:15px;gap:5px;justify-content:center;left:1.8%;right:1.8%}
+header button{font:10px Menlo;letter-spacing:.4px;background:#091721ce;padding:9px 10px;border-radius:5px}
+header strong{font-size:17px}header svg{width:29px}
+footer{font-size:10px;bottom:10px;left:2%;right:2%}
+footer small{font-size:10px}footer i{flex:1}
+#way{position:absolute;box-sizing:border-box;height:30px;line-height:14px;max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#081723bf;color:#ffcf75;bottom:auto;left:2%;top:68px;transform:none;border:0;font-size:10px;letter-spacing:.4px;padding:8px 10px}
+.pilot #way{top:68px;left:2%}
+#msg{top:13%;left:50%;transform:translateX(-50%);width:auto;background:#071827b8;border-radius:6px;padding:7px 12px;color:#ffdf95;text-shadow:none;font-size:11px;letter-spacing:1px;pointer-events:none}
+#msg:empty{display:none}
+body:not(.flying) #msg{top:auto;bottom:max(98px,16.8%);white-space:nowrap}
+body.pilot:not(.flying) #msg{top:16%;bottom:auto}
+body.clean #msg:empty{display:none}
+body.flying footer{display:none}
+body.flying header:not(:hover){pointer-events:auto}
+@media(max-width:1220px){header strong,header svg,header i{display:none}header button{font-size:9px;padding:8px 6px}header{gap:4px}}
+@media(max-width:960px){body #way,body.pilot #way{top:86px;max-width:42vw}#msg{top:23%}body:not(.flying) #msg{bottom:22%}header{top:7px}footer{display:none}}
+@media(max-width:720px){body:not(.flying) #way{display:none}body.flying #way{top:6px;max-width:32vw}} #panel{padding:18px 25px;line-height:2.05;z-index:7}
+</style>
+<canvas id="view"></canvas><canvas id="hud"></canvas>
+<button id="sweepPower" hidden aria-pressed="false" aria-label="Swept wing thrusters" aria-keyshortcuts="Enter">THRUSTERS <b id="sweepState">OFF</b> · ENTER</button>
+<header><svg width="39" height="32" viewBox="0 0 40 32" fill="#ffc362"><path d="M0 3L18 12V19L7 13ZM40 3L22 12V19L33 13ZM11 18L20 23L29 18L20 31Z"/></svg><strong>VECTOR</strong><i></i><button id="mapButton">Map</button><button id="help">Controls</button><button id="menu">Menu</button><button hidden id="start"></button><button id="pause">Ⅱ</button></header>
+<section id="drawer" hidden aria-label="Flight deck">
+<article class="hero"><small>MANTA &nbsp; / &nbsp; FLIGHT SIMULATOR</small><h2>VECTOR</h2>
+<button id="closeMenu" aria-label="Close settings">Close &nbsp; ×</button></article>
+<nav aria-label="Flight settings"><button id="tabFlight">Flight</button><button id="tabDisplay">Display</button><button id="tabAudio">Audio</button></nav>
+<article id="deckFlight">
+<h3>AIRCRAFT &amp; VIEW</h3><div><button id="jet"></button><button id="cam">CHASE · C</button></div><div><button id="dune">Dune Ornithopter · 0</button></div><div id="wingControls" hidden><button id="glider">Glide · Q</button><button id="jetsOn">Sweep · E</button></div><div id="jetRow" hidden><button id="jetToggle">Jets on · Enter</button></div><div><button id="atlasMenu">Map · N</button><button id="helpMenu">Controls · H</button></div><h3>START A FLIGHT</h3><div><button id="ramp">Ramp · Z</button><button id="tour">Valley tour</button></div><div><button id="pattern">Pattern · K</button><button id="final">Approach · V</button></div><div><button id="air">Fast start · F</button><button id="coast">Batumi · I</button></div><div><button id="sunrun">Coastal run · 2</button><button id="lastRun">Replay · 4</button></div></article>
+<article id="deckDisplay" hidden><h3>FLIGHT &amp; ENVIRONMENT</h3><div><button id="model">SIM · Y</button><button id="rate">1× · X</button></div><div><button id="met">CLOUDS</button><button id="time">GOLDEN</button></div><h3>GRAPHICS</h3><div><button id="quality">AUTO DETAIL</button><button id="relief">Terrain · Enhanced</button></div><div><button id="tapes">HUD · TAPES</button></div><label>HUD brightness<input type=range id="light" min=35 max=125 value=100><output id="lightPct"></output></label><output id="perf"></output></article>
+<article id="deckAudio" hidden><h3>OUTPUT</h3><div><button id="sound">AUDIO OFF</button></div><label>Master<input type=range id="master" value=80><output id="masterPct"></output></label><label>Engines<input type=range id="motors" value=72><output id="motorsPct"></output></label><label>Alerts<input type=range id="alerts" value=85><output id="alertsPct"></output></label><label>Effects<input type=range id="effects" value=85><output id="effectsPct"></output></label><label>Wind<input type=range id="airflow" value=0><output id="airflowPct"></output></label><div><button id="defaults">RESET LEVELS</button></div></article>
+<aside><a href="/projects">↖ &nbsp; Manta projects</a><button id="returnGame">Back to flight &nbsp; ↗</button></aside></section>
+<style>
+body{font-family:Menlo,monospace}header{justify-content:flex-end;z-index:3}header button,#drawer button,#nav button{background:#081922e8;border:1px solid #ccefff36;border-radius:3px;color:#e7f2f4;font:600 11px Menlo,monospace;letter-spacing:.3px;padding:10px 13px}
+button:focus-visible,input:focus-visible{outline:2px solid #ffc26a}header button:hover,#drawer button:hover,#nav button:hover{background:#245061}header #menu,#nav #jump{background:#85f0d9;color:#09212c}header #menu:hover{background:#caffee}
+#drawer{z-index:8;position:absolute;left:auto;right:2%;top:2%;transform:none;width:min(346px,91vw);max-height:96vh;box-sizing:border-box;overflow:auto;border-radius:6px;padding:18px;background:#091823f7;border-top:3px solid #88f1d3}
+#drawer div,#drawer label{display:flex;align-items:center;justify-content:space-between;gap:6px}#drawer div button{flex:1;margin:3px 0}#drawer div:first-child button{flex:0 0 94px}#drawer h3{font-size:10px;letter-spacing:2px;color:#adc6d2;margin:10px 0 3px}#drawer label{font-size:12px;line-height:2.3}input{accent-color:#8cf5da}#drawer input{width:54%}
+body.flying header{opacity:1}body.flying header>*:not(#menu){opacity:0;pointer-events:none}body.flying header:hover>*,body.flying header:focus-within>*{opacity:1!important;pointer-events:auto!important}body.flying header #menu{opacity:.72}
+body.clean.flying header,body.clean.flying #way{display:none}
+body #msg{border-radius:3px;line-height:1.4;max-width:80vw;box-sizing:border-box}body #msg.danger{background:#a82427;color:white}body #msg.caution{background:#ffcd72;color:#291b0c}
+body:not(.flying) #msg{bottom:max(96px,14%);white-space:normal;width:max-content}
+#nav canvas{width:min(94vw,calc((100vh - 235px)*1.333))}#nav div{flex-wrap:wrap;justify-content:center}#nav{gap:7px}#nav small{font-size:10px}#nav #legList{max-width:32vw;background:#102634;color:white;padding:8px}
+#panel{width:min(380px,80vw);box-sizing:border-box;max-height:92vh}
+@media(max-width:960px){header button,#nav button{font-size:10px;padding:7px}header{justify-content:center}.flying header{justify-content:flex-end}}
+@media(max-width:620px){header #cam,header #pause{display:none}#nav button{font-size:9px;padding:5px}#nav canvas{width:min(94vw,calc((100vh - 275px)*1.333))}}
+body.flying #msg{top:72px;left:auto;right:2%;transform:none;max-width:29vw;font-size:10px}body.flying.pilot #msg{top:14%;right:3%}
+body.flying #way{max-width:30vw}
+@media(max-height:640px){body.flying #msg{top:58px}body.flying #way{top:55px}}
+</style>
+<footer><div><b>●</b> &nbsp;KUTAISI AFB &nbsp; / &nbsp; <b id="mode">FREE FLIGHT</b></div><i></i><small>I BATUMI FLYBY　 ESC FLIGHT DECK　 U HUD　 ↑ ↓ PITCH　 ← → ROLL　 W S THRUST　 L LEVEL　 R RESET</small></footer>
+<div id="msg"></div><section hidden id="panel"><h2>Flight controls</h2>
+Dune Ornithopter<span>0</span><br>Jets on / off in any wing mode<span>Enter</span><br>Burst, even with jets on<span>Hold Shift</span><br>Glide / resume wingbeats in flight<span>Q</span><br>Sweep / extend wings<span>E</span><br>Lift / descend<span>Space / B</span><br>Forward / slow<span>W / S</span><br>Stop and hover<span>L</span><br>Black Sea low pass<span>2</span><br>Chase HUD style<span>3</span><br>Replay / return<span>4</span><br>Tail / wing / flyby<span>5 / 6 / 7</span><br>Cockpit map range / systems<span>8 / 9</span><br>Flight deck<span>Esc</span><br>Ramp start<span>Z</span><br>Engine start / stop on ramp<span>E</span><br>Taxi assist on ramp<span>L</span><br>Parking brake<span>Q</span><br>Reverse final<span>Shift + V</span><br>Go around<span>Backspace</span><br>Next waypoint<span>]</span><br>Landing practice<span>V</span><br>Regional map<span>N</span><br>Launch<span>Space</span><br>Thrusters / afterburner<span>Hold Shift</span><br>Gear<span>G</span><br>Sim / boost performance<span>Y</span><br>Simulation speed<span>X</span><br>Fast airborne start<span>F</span><br>Traffic pattern<span>K</span><br>Pitch up / down<span>↓ / ↑</span><br>Roll left / right<span>← / →</span><br>Rudder<span>A / D</span><br>Throttle<span>W / S</span><br>Wheel / air brake<span>Hold B</span><br>Level wings & nose<span>L</span><br>Look around<span>Drag</span><br>Change aircraft<span>J</span><br>Batumi flyby start<span>I</span><br>Formation camera<span>O</span><br>Pilot close-up<span>1</span><br>External zoom<span>Scroll</span><br>Hide overlays<span>U</span><br>Camera<span>C</span><br>Weather<span>M</span><br>Day / dusk<span>T</span><br>Pause / resume<span>P</span><br>Runway reset<span>R</span><button id="resume">BACK TO FLIGHT</button><p style="font-size:11px;line-height:1.55">Pattern practice starts on Runway 36. Follow the cyan course and match the altitude and speed targets. Extend the gear on base. On final, center the green bars. Two red and two white lights indicate a 3° approach. Ease the nose up just before contact and hold B after touchdown.<br><br>Sim uses estimated aerodynamics and published static thrust. Boost retains accelerated handling. X changes time in either mode.<br><br>Standard gamepad · Left stick flies, right stick steers. Triggers adjust throttle. A starts, B brakes, X moves gear, Y cycles views. LB levels, RB selects full power.<br><br>Building positions and dimensions adapted from <a target="_blank" href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft Global ML Building Footprints</a> under <a target="_blank" href="https://cdla.dev/permissive-2-0/">CDLA Permissive 2.0</a>. Heights are estimated.<br>Regional detail adapted from <a href="https://s2maps.eu" target="_blank">Sentinel-2 cloudless</a> by <a href="https://eox.at" target="_blank">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. F/A-18 audio excerpt from <a target="_blank" href="https://commons.wikimedia.org/wiki/File:F-18_taking_off_from_Nimitz_%28Video%29.ogv">F-18 taking off from Nimitz (Video)</a> by Robert Scoble, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Trimmed, filtered, looped and mixed. Sky from <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank">Poly Haven</a>.</p></section>
+<style>
+[hidden]{display:none!important}
+#nav{position:absolute;inset:0;z-index:6;background:#041220ed;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:auto}
+#nav canvas{position:static;height:auto;cursor:crosshair;box-shadow:0 0 0 1px #8293a1}
+#nav div{display:flex;align-items:center;gap:6px}#where{float:none;color:#ffcc68;font-weight:bold}
+#jump{background:#ffc665;color:#122333}
+#nav small{max-width:94vw;color:#c4d5de}#boot{position:absolute;inset:0;display:grid;place-items:center;background:#081724;letter-spacing:2px;z-index:10}
+body.clean footer,body.clean #way,body.clean.flying #msg{display:none}section a {color:#9fc9ff}</style>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+footer,body footer{display:none!important}
+body header,body.flying header{left:auto;right:2.7%;top:19px;display:flex;gap:6px;opacity:1;align-items:center;pointer-events:auto}
+body header>svg,body header>strong,body header>i{display:none}
+body header button,body.flying header button{border:1px solid #ffffff38;background:#071521a6;color:white;font:600 12px -apple-system,Arial,sans-serif;letter-spacing:.2px;height:34px;border-radius:5px;padding:0 14px}
+body.flying header>*:not(#menu){display:none!important}
+
+header button#menu,body.flying header #menu{display:flex;align-items:center;gap:9px;background:#0c1927bb;color:#fff;opacity:1;cursor:pointer}
+header button#menu:hover{background:#202e3c;color:white}
+body.flying header #menu{background:#0b1b2977;border-color:#ffffff32}
+header #menu::before{content:"";width:14px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor}
+body.clean.flying header,body.clean.flying #msg,body.clean.flying #way,body.brief #msg,body.brief #way,body.settings #way,body.settings header,body.settings #msg{display:none!important}
+body.flying #way,body #way{background:none;color:#fff;font:600 12px Menlo,monospace;text-shadow:0 1px 5px #000,0 0 5px #000;left:2.6%;top:20px;padding:6px;white-space:nowrap;max-width:33vw}
+body.flying #msg,body.flying.pilot #msg{top:72px;bottom:auto;left:3%;right:auto;max-width:34vw;transform:none;background:#071624c4;font:600 11px Menlo,monospace;letter-spacing:.4px;text-align:left;border-left:2px solid #ffce7c}
+body.flying #msg.danger{background:#ae2523;color:white;border-color:#ff9e9e}body.flying #msg.caution{color:#ffce7c}
+body #drawer,body #panel{border:1px solid #c3e4ff35;background:#0a151ff7;border-radius:9px;box-shadow:0 24px 100px #0007}
+body #drawer{padding:21px;width:min(390px,95vw);right:2%;top:3%;max-height:94vh}
+body #drawer h3{margin:18px 0 7px;color:#94afc2;font:600 10px Menlo,monospace;letter-spacing:1.6px}
+body #drawer b{font-size:16px;letter-spacing:1px;color:white}
+body #drawer button,body #panel button{letter-spacing:0;font:600 12px -apple-system,Arial,sans-serif;border-radius:5px;border:1px solid #ffffff18;background:#213343;padding:11px;color:white}
+body #drawer button:hover,body #panel button:hover{background:#395064}
+body #drawer #closeMenu{background:none;color:#ffca68;border:0}
+body #drawer label{font-size:13px;color:#e1ecf6}
+body #drawer input{accent-color:#ffca68}
+body #panel{padding:24px;font-size:14px;line-height:1.95}body #panel h2{position:sticky;top:-24px;background:#0a151f;padding:12px 0}
+body #panel span{font-family:Menlo,monospace;font-size:12px}
+@media(max-width:850px){body header{top:12px;right:12px}body.flying #way{top:10px;max-width:25vw}body header button{padding:0 8px;font-size:11px}body.flying #msg{max-width:45vw}body.flying header:hover>button:not(#menu){display:none!important}}
+</style>
+<div id="boot"><article><small>MANTA &nbsp; / &nbsp; FLIGHT SIMULATOR</small><h2>VECTOR</h2><span id="loading">Loading Caucasus terrain…</span></article></div>
+<button id="way"></button>
+<div hidden id="nav"><div><strong>CAUCASUS</strong><button id="minus">−</button><button id="overview">1×</button><button id="plus">+</button><button id="center">MY JET</button><button id="resumeNav">CLOSE · N</button></div>
+<canvas id="region" width="1600" height="1200"></canvas>
+<span id="where"></span><div><button id="addLeg">+ WAYPOINT</button><select id="legList" aria-label="Route legs"></select><button id="earlier">↑</button><button id="later">↓</button><button id="removeLeg">REMOVE</button><button id="activate">FLY ROUTE</button></div><small id="estimate"></small>
+<div><button id="route">SET COURSE</button><button id="jump">FLY HERE</button></div>
+<small>Select a point and use + to zoom in. <a style="color:inherit" target="_blank" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain by Mapzen and contributors</a> · Imagery by NASA Blue Marble · Map data by Natural Earth</small></div>
+<style>@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(/fonts/inter-tight-latin.woff2)}
+@font-face{font-family:'IBM Plex Mono';src:url(/fonts/ibm-plex-mono-latin.woff2)}
+:root{--title:'Inter Tight',Arial,sans-serif;--code:'IBM Plex Mono',monospace;--line:#ffffff32}
+body #boot{background:#000;color:white;text-align:center;font:12px var(--code)}
+#boot h2,#drawer h2,body #panel h2{font:600 48px/.94 var(--title);letter-spacing:-.048em;margin:8px 0;text-transform:uppercase}
+#boot h2{font-size:clamp(64px,12vw,150px);margin:14px 0 28px}
+#boot small,#drawer small{font:11px var(--code);letter-spacing:.08em}
+body #drawer,body #panel{border:1px solid var(--line);border-radius:0;background:#060606;color:white;box-shadow:0 0 0 150vmax #0006;scrollbar-color:#666 #080808;font:15px/1.55 var(--title)}
+body #drawer{width:min(480px,96vw);right:max(2vw,calc(env(safe-area-inset-right) + 4px));top:50%;transform:translateY(-50%);padding:0;max-height:94dvh}
+#drawer article:not(.hero){padding:0 22px 18px}
+#drawer .hero{position:relative;isolation:isolate;padding:22px 22px 14px;background:#000}
+#drawer .hero:before{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#000 3%,#000b 34%,#0002),url(/brand/vector.jpg) center 48%/cover;filter:grayscale(1);z-index:-1}
+#drawer nav,#drawer aside{display:flex;align-items:center;gap:0;border-block:1px solid var(--line);background:#070707;position:sticky;top:0;z-index:2}
+body #drawer button,body #panel button,body #nav button,body header button,body header #menu,body.flying header #menu,body #sweepPower{border:1px solid var(--line);border-radius:0;background:#101010;color:white;cursor:pointer;font:500 14px/1.2 var(--title);padding:11px 12px;letter-spacing:0}
+body header button,body header #menu,body.flying header #menu,body #sweepPower{background:#000c;font:12px var(--code);text-transform:uppercase}
+body #drawer div button{flex:1 1 0;margin:3px 0}
+body #drawer nav button{flex:1;font:12px var(--code);text-transform:uppercase;background:black;color:#bbb;border:0;border-bottom:2px solid transparent}
+body #drawer nav button[aria-pressed=true]{border-color:white;color:white}
+body #drawer #closeMenu{position:absolute;top:16px;right:16px;background:#000c;color:white;font:12px var(--code);padding:8px 12px}
+body #drawer h3,body #drawer #perf{font:11px/1.45 var(--code);letter-spacing:.06em;color:#aaa;margin:18px 0 6px;display:block}
+body #drawer label{display:grid;grid-template-columns:1fr 47% 46px;font:15px var(--title);min-height:44px;border-bottom:1px solid #ffffff1a;color:white}
+body #drawer input{width:100%;accent-color:#fff;cursor:pointer}
+#drawer label output{text-align:right;font:12px var(--code)}
+#drawer aside{padding:14px 22px;justify-content:space-between;bottom:0;top:auto;border-bottom:0}
+#drawer aside a{font:12px var(--code);color:#bbb;text-decoration:none}
+#drawer aside a:hover{color:white;text-decoration:underline}
+body #drawer #returnGame,body #panel #resume{background:white;color:black;padding:12px 18px;font-weight:600}
+body #drawer button:hover,body #drawer #closeMenu:hover,body #panel button:hover,body #nav button:hover,body header button:hover,body header #menu:hover,body.flying header #menu:hover{background:white;color:black}
+body #drawer #returnGame:hover,body #panel #resume:hover{background:#ccc}
+body #panel{width:min(485px,95vw);line-height:2.1}
+body #panel h2{background:#060606;font-size:32px;padding:20px 0;z-index:1}
+body #panel span,body #panel a,body #nav small{font:12px var(--code);color:#ccc}
+body #panel #resume{display:block;width:100%;margin:16px 0}
+body #nav{background:#050505;font-family:var(--title)}
+body #nav select,body #nav strong{color:white;background:black;font-family:var(--code)}
+@media(max-width:500px),(max-height:580px){#drawer .hero{padding:12px 14px}#drawer h2{font-size:32px}#drawer article:not(.hero),#drawer aside{padding-inline:12px}body #drawer button{font-size:12px;padding:9px 6px}body #drawer #returnGame{padding:10px}body #drawer #closeMenu{top:12px;right:10px}#drawer small{font-size:9px}}
+@media(max-height:460px){#drawer aside{position:static}}
+body #drawer button{width:auto;margin:0}
+body #drawer aside a{white-space:nowrap}
+body #drawer nav button{padding-block:15px}
+body #drawer #closeMenu{border:1px solid var(--line)}
+body #drawer #returnGame{min-width:44%}
+body #drawer article.hero{line-height:1}
+body #drawer article.hero small{color:white}
+body #drawer button:focus-visible,body #panel button:focus-visible,body #drawer input:focus-visible{outline:1px solid white;outline-offset:2px}
+@media(max-width:365px){body #drawer aside a{font-size:10px}body #drawer .hero small{letter-spacing:0}}
+</style>
+<script defer src="./three.js"></script>
+<script defer src="./flight.js"></script>

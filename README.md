@@ -15,3 +15,5 @@ The upcoming token entry is a placeholder, with no ticker, chain, launch date, o
 Repository: https://github.com/Dioscurias/manta-ray
 
 Bizarre Frontier is listed at `/projects/bizarre-frontier` and runs directly at `/games/bizarre-frontier/index.html?mission=ledger`. Its deployable snapshot lives in `public/games/bizarre-frontier/`. Update that snapshot from the Bizarre Frontier project's `dist/` when releasing game changes.
+
+VECTOR is a standalone WebGL 2 flight simulator at /games/vector/index.html. Its listing is /projects/vector. The HTML, simulation source, Three.js runtime and assets live in public/games/vector. Use the Vite server or an HTTP server to play. Press Esc to open the flight deck and H for controls.

@@ -6,7 +6,7 @@ test('every project belongs to exactly one requested collection and token stays 
  const {projectCollections,resolveRoute}=await import('../src/lab/project-model.js');
  const groups=projectCollections();
  assert.deepEqual(groups.map(g=>[g.name,g.projects.map(p=>p.slug)]),[
-  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall']],
+  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall','vector']],
   ['Intelligence Tools',['orny-ai','argus','anchorage','rev']],
   ['Blockchain',['ava','upcoming-token']]
  ]);
@@ -95,4 +95,13 @@ test('public brand output uses Manta without the former two-word name',async()=>
  const output=[renderPage('/'),renderPage('/about'),renderPage('/projects/anchorage'),seoHead('/'),seoHead('/projects/anchorage'),brand(),IntroDialog()].join('\n');
  assert.match(output,/MANTA|Manta/);
  assert.doesNotMatch(output,/Manta Ray|MANTA RAY/);
+});
+
+test('VECTOR is playable from its game listing with local runtime assets', async()=>{
+ const {renderPage}=await import('../src/lab/pages.js');
+ const {existsSync}=await import('node:fs');
+ assert.match(renderPage('/projects/vector'),/href="\/games\/vector\/index.html"/);
+ for(const asset of ['index.html','flight.js','three.js','assets/dem_data.bin','assets/high_data.bin','assets/atlas_data.jpg']){
+  assert.ok(existsSync(new URL('../public/games/vector/'+asset,import.meta.url)),asset);
+ }
 });
