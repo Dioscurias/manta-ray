@@ -3707,6 +3707,7 @@ c.textAlign='left';c.textBaseline='alphabetic';c.shadowColor='#07121f';c.shadowB
 c.save();c.translate(pad,H-pad*.86);c.scale(S,S)
 if(ready){
 if(variant===2&&w>565){txt('SHIFT  BURST     ENTER  JETS     Q  GLIDE     E  SWEEP',0,-118,13,'#fff',600)}
+if(variant===2)txt('Inspired by Frank Herbert\u2019s Dune and the Dune films of Denis Villeneuve',0,w>565?-144:-112,11,ice,500)
 txt(circuit>=0?'TRAFFIC PATTERN     /     KUTAISI':route.length?'VALLEY TOUR     /     KUTAISI':'KUTAISI     /     RUNWAY 36',0,-90,12,ink)
 txt(variant===2?'Dune Ornithopter':variant?'F/A-18C Hornet':'F-15C Eagle',-2,-42,43,'#fff',700,sans)
 c.shadowBlur=0;c.fillStyle=ink;c.fillRect(0,-21,62,23)
