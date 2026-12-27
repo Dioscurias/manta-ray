@@ -6,7 +6,7 @@ test('every project belongs to exactly one requested collection and token stays 
  const {projectCollections,resolveRoute}=await import('../src/lab/project-model.js');
  const groups=projectCollections();
  assert.deepEqual(groups.map(g=>[g.name,g.projects.map(p=>p.slug)]),[
-  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall','vector','frostline']],
+  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall','vector','frostline','redline-coast']],
   ['Intelligence Tools',['orny-ai','argus','anchorage','rev']],
   ['Blockchain',['ava','upcoming-token']]
  ]);
