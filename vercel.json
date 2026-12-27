@@ -18,6 +18,8 @@
   ],
   "rewrites": [
     { "source": "/frostline", "destination": "/games/frostline/index.html" },
+    { "source": "/redline-coast", "destination": "https://redline-coast.vercel.app/" },
+    { "source": "/redline-coast/:path*", "destination": "https://redline-coast.vercel.app/:path*" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/projects", "destination": "/projects.html" },
     { "source": "/projects/speedster/play", "destination": "/projects/speedster/play.html" },

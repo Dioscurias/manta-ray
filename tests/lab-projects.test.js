@@ -116,3 +116,14 @@ test('Frostline opens directly from its game page',async()=>{
   assert.ok(existsSync(new URL('../public'+path,import.meta.url)),path);
  }
 });
+
+test('Redline Coast plays on manta.bet and has gameplay footage',async()=>{
+ const {renderPage}=await import('../src/lab/pages.js');
+ const {existsSync,readFileSync}=await import('node:fs');
+ const {rewrites}=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+ const html=renderPage('/projects/redline-coast');
+ assert.match(html,/href="\/redline-coast"/);assert.match(html,/data-src="\/brand\/redline-coast-gameplay.mp4"/);
+ assert.doesNotMatch(html,/redline-coast\.vercel\.app/);
+ for(const source of ['/redline-coast','/redline-coast/:path*'])assert.ok(rewrites.some(r=>r.source===source),source);
+ for(const path of ['/brand/redline-coast.jpg','/brand/redline-coast-gameplay.mp4'])assert.ok(existsSync(new URL('../public'+path,import.meta.url)),path);
+});
