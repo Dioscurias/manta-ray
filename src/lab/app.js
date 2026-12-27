@@ -10,6 +10,13 @@ if(!document.getElementById('main-content'))document.body.innerHTML=renderPage(l
 const motion=mountLabMotion(),navigation=document.getElementById('navigation-dialog');wireDialog(navigation);
 const destroyIntro=mountIntro(motion);
 document.getElementById('open-navigation').onclick=()=>{motion.stop();navigation.showModal();};
+const mobileLayout=matchMedia('(max-width: 600px)');
+mobileLayout.addEventListener('change',()=>{
+ if(!mobileLayout.matches&&navigation.open){
+  navigation.close();
+  document.querySelector('.site-header nav a').focus({preventScroll:true});
+ }
+});
 navigation.addEventListener('close',()=>{if(!document.body.classList.contains('playing-game'))motion.start();});navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>navigation.close()));
 const filter=document.querySelector('.filter-segmented');
 if(filter){
@@ -38,4 +45,16 @@ const visibility=()=>{if(document.hidden)videos.forEach(video=>video.pause());el
 const reduce=()=>{if(reduced.matches)videos.forEach(video=>{video.pause();video.classList.remove('is-playing');});else playVisible();};
 document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',reduce);
 let destroyPlayer;if(resolveRoute(location.pathname).type==='play'){const {mountPlayer}=await import('../player.js');destroyPlayer=mountPlayer(motion);}
-window.addEventListener('pagehide',()=>{clearTimeout(mediaTimer);destroyIntro();motion.destroy();mediaObserver.disconnect();introObserver.disconnect();videos.forEach(video=>video.pause());document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',reduce);destroyPlayer?.();},{once:true});
+window.addEventListener('pagehide',event=>{
+ // A cached page resumes with its existing observers and handlers.
+ if(event.persisted)return;
+ clearTimeout(mediaTimer);
+ destroyIntro();
+ motion.destroy();
+ mediaObserver.disconnect();
+ introObserver.disconnect();
+ videos.forEach(video=>video.pause());
+ document.removeEventListener('visibilitychange',visibility);
+ reduced.removeEventListener('change',reduce);
+ destroyPlayer?.();
+});

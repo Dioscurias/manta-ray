@@ -3,7 +3,7 @@ import {icon,button,manta} from '../ui/components.js';
 
 export function StatusChip(status){return status?`<span class="status-chip status-${e(status.toLowerCase())}">${status==='Live'?'<i aria-hidden="true"></i>':''}${e(status)}</span>`:'';}
 export function SpecimenFrame(project,{className='',eager=false}={}){
- const image=safeURL(project.image);
+ const image=safeURL(project.thumbnail||project.image);
  const video=safeURL(project.video);
  return `<div class="specimen-frame ${className}">${image?`<img src="${e(image)}" alt="${e(project.name)} ${image.endsWith('.svg')?'cover artwork':'gameplay'}" width="1600" height="900" loading="${eager?'eager':'lazy'}" decoding="async" ${eager?'fetchpriority="high"':''}>${video?`<video muted loop playsinline preload="none" data-hover-video data-src="${e(video)}" aria-hidden="true" tabindex="-1"></video>`:''}`:`<div class="media-mark">${manta()}</div>`}</div>`;
 }
