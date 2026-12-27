@@ -6,7 +6,7 @@ test('every project belongs to exactly one requested collection and token stays 
  const {projectCollections,resolveRoute}=await import('../src/lab/project-model.js');
  const groups=projectCollections();
  assert.deepEqual(groups.map(g=>[g.name,g.projects.map(p=>p.slug)]),[
-  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall','vector']],
+  ['Video Games',['speedster','bizarre-frontier','orbit-raiders','planet-wars','sleepfall','vector','frostline']],
   ['Intelligence Tools',['orny-ai','argus','anchorage','rev']],
   ['Blockchain',['ava','upcoming-token']]
  ]);
@@ -103,5 +103,16 @@ test('VECTOR is playable from its game listing with local runtime assets', async
  assert.match(renderPage('/projects/vector'),/href="\/games\/vector\/index.html"/);
  for(const asset of ['index.html','flight.js','three.js','assets/dem_data.bin','assets/high_data.bin','assets/atlas_data.jpg']){
   assert.ok(existsSync(new URL('../public/games/vector/'+asset,import.meta.url)),asset);
+ }
+});
+
+test('Frostline opens directly from its game page',async()=>{
+ const {renderPage}=await import('../src/lab/pages.js');
+ const {existsSync,readFileSync}=await import('node:fs');
+ const {rewrites}=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url)));
+ assert.match(renderPage('/projects/frostline'),/href="\/frostline"/);
+ const route=rewrites.find(r=>r.source==='/frostline');
+ for(const path of [route.destination,'/brand/frostline.jpg','/brand/frostline-gameplay.mp4']){
+  assert.ok(existsSync(new URL('../public'+path,import.meta.url)),path);
  }
 });

@@ -17,6 +17,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/frostline", "destination": "/games/frostline/index.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/projects", "destination": "/projects.html" },
     { "source": "/projects/speedster/play", "destination": "/projects/speedster/play.html" },
