@@ -127,3 +127,15 @@ test('Redline Coast plays on manta.bet and has gameplay footage',async()=>{
  for(const source of ['/redline-coast','/redline-coast/:path*'])assert.ok(rewrites.some(r=>r.source===source),source);
  for(const path of ['/brand/redline-coast.jpg','/brand/redline-coast-gameplay.mp4'])assert.ok(existsSync(new URL('../public'+path,import.meta.url)),path);
 });
+
+test('Frostline ships every file its page and code load',async()=>{
+ const {existsSync,readFileSync,statSync}=await import('node:fs');
+ const at=path=>new URL('../public/games/frostline/'+path,import.meta.url);
+ const page=readFileSync(at('index.html'),'utf8'),game=readFileSync(at('game.js'),'utf8');
+ assert.match(page,/<base href="\/games\/frostline\/">/);
+ assert.match(page,/_vercel\/insights\/script\.js/);
+ const files=new Set([...(page+game).matchAll(/assets\/[\w.-]+\.(?:webp|woff2)/g)].map(m=>m[0]));
+ assert.equal(files.size,8);
+ for(const file of [...files,'three.js','rider.js','game.js','LICENSES.txt'])assert.ok(existsSync(at(file)),file);
+ assert.ok(statSync(at('index.html')).size<60000);
+});
